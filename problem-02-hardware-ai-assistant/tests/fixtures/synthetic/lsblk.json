@@ -1,0 +1,39 @@
+{
+  "blockdevices": [
+    {
+      "name": "nvme0n1",
+      "type": "disk",
+      "size": 512000000000,
+      "model": "Synthetic NVMe Device",
+      "tran": "nvme",
+      "rota": false,
+      "path": "/dev/nvme0n1",
+      "children": [
+        {
+          "name": "nvme0n1p1",
+          "type": "part",
+          "size": 256000000000,
+          "pkname": "nvme0n1",
+          "path": "/dev/nvme0n1p1",
+          "fstype": "ext4"
+        }
+      ]
+    },
+    {
+      "name": "sda",
+      "type": "disk",
+      "size": 1000000000,
+      "model": "Synthetic SATA SSD",
+      "tran": "sata",
+      "rota": false,
+      "serial": "SYNTHETIC-SERIAL-DO-NOT-RETAIN"
+    },
+    {
+      "name": "sdb",
+      "type": "disk",
+      "size": 8000000000,
+      "tran": "scsi",
+      "rota": false
+    }
+  ]
+}

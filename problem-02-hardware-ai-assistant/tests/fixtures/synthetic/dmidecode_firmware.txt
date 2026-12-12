@@ -1,0 +1,12 @@
+Handle 0x0000, DMI type 0, 26 bytes
+BIOS Information
+	Vendor: Synthetic Firmware Vendor
+	Version: 1.0-test
+	Release Date: 01/01/2025
+
+Handle 0x0002, DMI type 2, 15 bytes
+Base Board Information
+	Manufacturer: Synthetic Board Vendor
+	Product Name: Example Mainboard
+	Version: Rev A
+	Serial Number: SYNTHETIC-SERIAL-DO-NOT-RETAIN

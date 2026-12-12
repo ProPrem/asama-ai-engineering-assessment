@@ -1,0 +1,11 @@
+Slot:	0000:01:00.0
+Class:	VGA compatible controller [0300]
+Vendor:	NVIDIA Corporation [10de]
+Device:	Synthetic Graphics Adapter [25a9]
+SVendor:	Synthetic Vendor
+SDevice:	Synthetic Device
+
+Slot:	0000:06:00.0
+Class:	3D controller [0302]
+Vendor:	Advanced Micro Devices, Inc. [1002]
+Device:	Synthetic Integrated Graphics [1638]

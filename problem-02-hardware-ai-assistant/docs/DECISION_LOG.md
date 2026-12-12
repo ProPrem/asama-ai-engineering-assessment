@@ -61,7 +61,7 @@ reported WSL absent. First-time WSL installation is left to the user in an
 administrator PowerShell, with a restart if Windows requests one. Optional
 feature and firmware virtualization states were not verified.
 
-## D-011: M001.1 Environment Setup Was Not Completed
+## D-011: M001.1 Environment Setup Required User-Enabled Access
 
 The first local PowerShell attempts were blocked while sandbox local network
 access was disabled. After the user enabled access, M001.1 created `.venv`,
@@ -82,3 +82,24 @@ The VS Code test runner initially found no test items matching
 `tests/unit/test_package_smoke.py` and reported that the request was not
 validated. The configured project-local Pytest command was subsequently run
 directly and passed the existing smoke test.
+
+## D-014: Keep M002 Pure and Fixture-Driven
+
+M002 parsers accept caller-supplied text or validated models only. They do not
+read hardware paths, execute commands or collect live system information.
+Synthetic Linux-output fixtures keep Windows development useful without
+misrepresenting it as Linux or physical-hardware validation.
+
+## D-015: Keep Hardware Classifications Evidence-Based
+
+Storage classification requires positive device-type/transport evidence; a
+non-rotational flag alone never implies NVMe. Runtime classification reports
+unknown unless positive WSL/VM markers or explicit native-Linux confirmation are
+provided. No parser claims that physical hardware has been verified.
+
+## D-016: Keep Source Definitions Declarative
+
+M002 records fixed executable arguments and approved file paths in immutable
+source definitions. They are metadata, not an execution registry; M003 owns the
+secure executor, trusted executable resolution, argument validation and tool
+registry.

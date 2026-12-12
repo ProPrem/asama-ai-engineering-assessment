@@ -3,9 +3,10 @@
 ## Objective
 
 Build a chatbot that runs locally on a Linux laptop and answers natural-language
-questions about that machine's hardware. The application must gather evidence
-through read-only, allow-listed system tools and convert normalized outputs into
-plain-language answers.
+questions about that machine's hardware. The planned application will gather
+evidence through read-only, allow-listed system tools and convert normalized
+outputs into plain-language answers. M002 implements only data schemas, pure
+parsers and declarative source definitions; it does not collect live system data.
 
 ## Company-Provided Requirements
 
@@ -33,7 +34,7 @@ they are not additional company-provided requirements.
 |---|---|---|
 | ENG-01 | Execute only read-only allow-listed commands. | M003/M007 |
 | ENG-02 | No arbitrary shell execution or shell=True. | M003/M007 |
-| ENG-03 | Handle missing utilities and permission-limited information safely. | M002/M007 |
+| ENG-03 | Handle missing utilities and permission-limited information safely. | M002/M003/M007 |
 | ENG-04 | Prevent unsupported hardware claims and hallucination. | M005/M008 |
 | ENG-05 | Keep the implementation portable across Linux distributions and configurations. | M002/M007 |
 | ENG-06 | Consider privacy and support local inference where feasible. | M004/M007 |
@@ -46,7 +47,7 @@ These are implementation recommendations, not company-provided evaluation rules:
 |---|---|---|
 | PR-01 | Use Python 3.11 or 3.12. | Explicitly proposed compatible runtime. |
 | PR-02 | Use Pydantic for normalized schemas. | Typed validation and serialization. |
-| PR-03 | Use subprocess without a shell, fixed arguments and strict validation. | Reduces command-injection risk. |
+| PR-03 | In M003, use subprocess without a shell, fixed arguments and strict validation. | Reduces command-injection risk. |
 | PR-04 | Use Rich and Typer for the CLI. | Practical local CLI foundation. |
 | PR-05 | Abstract LLM providers behind an interface. | Enables local and optional cloud providers. |
 | PR-06 | Keep LLM access separate from direct OS access. | Tool calls remain controlled by application code. |
@@ -71,7 +72,9 @@ These are implementation recommendations, not company-provided evaluation rules:
   kernel interfaces.
 - Local inference is preferred when available, but the architecture must support
   replaceable providers.
-- M001 creates structure and documentation; execution behavior begins in M002.
+- M001 creates the project foundation. M002 implements only schemas and pure
+  parsing; command execution may begin only in M003 after its security boundary
+  is implemented and verified.
 
 ## Known Limitations
 
@@ -90,7 +93,7 @@ These are implementation recommendations, not company-provided evaluation rules:
 | FR-02 | M004-M005 provider and orchestration tests |
 | FR-03 | M002 parser unit tests |
 | FR-04 | M006 conversation follow-up tests |
-| FR-05 | M002-M005 fixture-backed inspection and evidence tests: CPU model and topology; installed memory; RAM slots; storage device/type and NVMe detection; GPU model; upgrade-related evidence; and unavailable or incomplete information. Tests must cover each data category and explicit unavailable/partial states, without treating WSL virtual hardware as physical evidence. |
+| FR-05 | M002 synthetic parser tests cover CPU model/topology, OS-visible memory, RAM array/module slot evidence, storage hierarchy/classification, GPU controllers, firmware and unavailable/partial data. M003-M005 must test collected evidence and upgrade-related analysis. M002 does not make upgradeability recommendations; WSL data must not be treated as physical-hardware evidence. |
 | ENG-01/ENG-02 | M003/M007 security tests |
 | ENG-03 | M002/M007 missing-tool and permission tests |
 | ENG-04 | M005/M008 evidence and hallucination evaluation |

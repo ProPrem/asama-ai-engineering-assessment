@@ -1,7 +1,8 @@
 # Security Design
 
-This document describes proposed M002-M007 controls. They are design
-requirements and are not claimed as implemented in M001.
+This document describes M003-M007 execution controls and requirements. M002
+implements only typed schemas, pure parsers and immutable source definitions;
+it does not read hardware paths, start processes or execute commands.
 
 ## Explicit Tool Allow-List
 
@@ -84,3 +85,8 @@ Git while `.env.example` remains tracked.
 
 Parsers will validate types and ranges and reject control or unexpected content
 before any value enters the answer-generation context.
+
+M002 parser inputs are provided directly by tests or callers. Source definitions
+are metadata only and are not an execution registry. Live hardware inspection
+remains prohibited until M003's secure execution boundary is implemented and
+verified.

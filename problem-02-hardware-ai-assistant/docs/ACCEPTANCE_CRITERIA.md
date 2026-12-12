@@ -1,4 +1,4 @@
-# M001 and M001.1 Acceptance Criteria
+# Project Acceptance Criteria
 
 | ID | Criterion | Status |
 |---|---|---|
@@ -42,6 +42,17 @@
   code 0).
 - `.venv` and `.env` were verified ignored. `.env.example` was verified not
   ignored and remains eligible for tracking.
-- WSL/GPU evidence and WSL-specific blockers are recorded in `ENVIRONMENT.md`.
 - WSL/GPU evidence and M001.1 environment blockers are recorded in
   `ENVIRONMENT.md`.
+
+## M002 Foundation
+
+| ID | Criterion | Status |
+|---|---|---|
+| M002-A01 | Typed, strict, frozen schemas cover CPU, OS-visible memory, RAM arrays/modules, storage, GPU, firmware and runtime evidence. | PASS |
+| M002-A02 | Pure parsers normalize synthetic lscpu, free/meminfo, dmidecode, lsblk and lspci output, preserving partial/unavailable/malformed distinctions. | PASS |
+| M002-A03 | Immutable source definitions record fixed arguments and approved paths without executing them. | PASS |
+| M002-A04 | Synthetic parser/schema test suite passes. | PASS — `16 passed` (exit code 0) |
+| M002-A05 | No live hardware reads, subprocess executor, LLM integration or Problem 1 implementation was added. | PASS |
+| M002-A06 | Native Linux physical-hardware validation. | BLOCKED — WSL/native Linux unavailable; synthetic Windows tests do not establish physical hardware facts. |
+| M002-A07 | Ruff lint and format checks pass. | PASS — `All checks passed!`; `39 files already formatted` (exit code 0 each). |

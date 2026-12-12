@@ -7,6 +7,13 @@ provider access, tool definitions, secure execution and hardware parsing.
 The LLM may request application-defined tools but will never receive a shell or
 arbitrary command interface.
 
+## M002 Implementation Boundary
+
+M002 implements typed evidence schemas, pure parsers and immutable source
+definitions. Parsers accept caller-supplied output and do not read files, invoke
+commands or collect live hardware information. The executor, registry, argument
+validation, LLM and interactive application shown below remain future work.
+
 ## Component Responsibilities
 
 | Component | Responsibility |
@@ -79,8 +86,10 @@ sequenceDiagram
 
 ## Hardware Inspection Workflow
 
-Each inspection tool will have a fixed executable and fixed permitted argument
-forms. Output parsers will normalize values and retain evidence source metadata.
+Each future inspection tool will have a fixed executable and fixed permitted
+argument forms. M002 source definitions document those choices without
+executing them. Output parsers normalize supplied values and retain evidence
+source metadata.
 The application will distinguish unavailable data from a value that is zero or
 false, and will not infer physical upgrade limits solely from virtualized data.
 

@@ -1,11 +1,13 @@
 # Hardware AI Assistant
 
-A future local, evidence-based assistant for answering hardware questions about a
-Linux machine. M001 and M001.1 establish the project foundation, architecture,
-corrective requirements traceability and environment readiness documentation.
+A local, evidence-based assistant for answering hardware questions about a Linux
+machine. M001/M001.1 established the project foundation; M002 adds typed
+hardware evidence schemas, pure parsers, fixed source definitions and synthetic
+fixture tests.
 
-Hardware command execution and LLM integration are not implemented in this
-milestone. Do not begin live hardware inspection before M003's secure execution
+M002 is parser-only: it does not read host hardware, execute commands or
+integrate an LLM. Hardware command execution and LLM integration remain future
+work. Do not begin live hardware inspection before M003's secure execution
 boundary is implemented and verified.
 
 ## Development Environment
@@ -23,7 +25,12 @@ required for physical-hardware claims.
 
 The Python package is located at `src/hardware_assistant`.
 
+Parser tests use synthetic Linux-output fixtures in
+`tests/fixtures/synthetic/`. Passing these tests does not validate native Linux
+hardware access or physical laptop hardware.
+
 ## Planned Setup
 
-After M002 and later milestones are implemented, use the project documentation
-and the package configuration in `pyproject.toml` for setup instructions.
+For the current parser-only development environment, install the declared
+project dependencies from `pyproject.toml`. End-user application setup
+instructions will be completed in a later milestone.

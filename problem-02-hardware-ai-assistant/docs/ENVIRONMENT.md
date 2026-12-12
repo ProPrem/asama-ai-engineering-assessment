@@ -128,3 +128,13 @@ WSL-specific virtualization and physical laptop hardware details could not be
 audited. Windows optional-feature and firmware virtualization readiness also
 remain unverified because the read-only queries required elevation or were
 unavailable to the client. No system-level changes were made.
+
+## M002 Parser Validation
+
+M002 was validated on the Windows host using synthetic Linux command-output
+fixtures only. The project-local Python 3.11 environment reported `16 passed`
+for Pytest, `All checks passed!` for Ruff lint, and `39 files already formatted`
+for Ruff format verification (exit code 0 for each). No Linux command was run to
+collect hardware information. WSL remains absent, and native Linux
+physical-hardware validation remains a final requirement or a disclosed
+limitation.

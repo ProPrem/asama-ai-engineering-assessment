@@ -1,0 +1,13 @@
+{
+  "lscpu": [
+    {"field": "Architecture:", "data": "x86_64"},
+    {"field": "Vendor ID:", "data": "AuthenticAMD"},
+    {"field": "Model name:", "data": "Synthetic Example CPU"},
+    {"field": "Socket(s):", "data": "1"},
+    {"field": "Core(s) per socket:", "data": "4"},
+    {"field": "Thread(s) per core:", "data": "2"},
+    {"field": "CPU(s):", "data": "8"},
+    {"field": "CPU max MHz:", "data": "4200.0000"},
+    {"field": "Virtualization:", "data": "AMD-V"}
+  ]
+}

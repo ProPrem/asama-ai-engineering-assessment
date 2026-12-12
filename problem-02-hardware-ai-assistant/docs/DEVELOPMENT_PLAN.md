@@ -14,17 +14,25 @@
 
 ## M002: Hardware Inspection Tools and Normalized Data Models
 
-- Objectives: Add normalized hardware schemas, pure parsers and declarative source
-  definitions for CPU, memory, GPU, disk and upgrade evidence.
+- Objectives: Add normalized hardware schemas, pure parsers and immutable
+  declarative source definitions for CPU, OS-visible memory, RAM modules,
+  storage, GPU, firmware and runtime evidence.
 - Deliverables: Pydantic schemas, pure parser modules, source definitions and
-  fixture-driven unit tests.
+  synthetic fixture-driven unit tests. M002 records hardware evidence relevant
+  to future upgrade analysis but does not recommend upgrades or claim
+  compatibility.
 - Dependencies: M001. Parser and schema development can run on the Windows host
   using Linux-output fixtures; WSL is useful for later Linux compatibility
   checks, not a prerequisite for pure parser tests.
 - Acceptance criteria: Representative Linux outputs parse into structured data;
-  unavailable and malformed evidence remain distinguishable. M002 must not
-  implement unrestricted subprocess execution or live command execution.
-- Verification: `python -m pytest tests/unit tests/integration`.
+  unavailable, malformed and partial evidence remain distinguishable. Source
+  definitions use fixed executable arguments or fixed approved file paths.
+  Parsers only consume supplied input and must not read files, execute commands,
+  implement unrestricted subprocess execution or integrate an LLM.
+- Verification: `python -m pytest -q`.
+
+M002 validation uses synthetic Linux-output fixtures on the Windows host. It
+does not validate live Linux commands or physical laptop hardware.
 
 ## M003: Secure Command Executor and Tool Registry
 
