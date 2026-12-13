@@ -61,19 +61,27 @@ class EvidenceStatus(StrEnum):
 
 
 class HardwareErrorCategory(StrEnum):
+    UNKNOWN_TOOL = "unknown_tool"
+    INVALID_ARGUMENTS = "invalid_arguments"
+    UNSUPPORTED_RUNTIME = "unsupported_runtime"
     MISSING_UTILITY = "missing_utility"
+    UNTRUSTED_EXECUTABLE = "untrusted_executable"
     PERMISSION_DENIED = "permission_denied"
     EXECUTION_TIMEOUT = "execution_timeout"
+    EXECUTION_FAILED = "execution_failed"
     NON_ZERO_EXIT = "non_zero_exit"
     MALFORMED_OUTPUT = "malformed_output"
     OUTPUT_LIMIT_EXCEEDED = "output_limit_exceeded"
     UNSUPPORTED_OPERATING_SYSTEM = "unsupported_operating_system"
+    MISSING_APPROVED_FILE = "missing_approved_file"
+    UNTRUSTED_FILE_SOURCE = "untrusted_file_source"
     UNAVAILABLE_HARDWARE_INFORMATION = "unavailable_hardware_information"
 
 
 class HardwareError(StrictHardwareModel):
     category: HardwareErrorCategory
     message: SafeText
+    exit_code: Annotated[int, Field(strict=True, ge=-255, le=255)] | None = None
 
 
 EvidenceData = TypeVar("EvidenceData")

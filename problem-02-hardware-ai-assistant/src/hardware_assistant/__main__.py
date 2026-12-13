@@ -1,9 +1,6 @@
-"""Package entry point placeholder for M001."""
+"""Package entry point."""
 
-
-def main() -> None:
-    print("Hardware assistant is not implemented; this is M001 initialization.")
-
+from hardware_assistant.cli import main
 
 if __name__ == "__main__":
     main()

@@ -98,13 +98,20 @@ def reject_duplicate_json_keys(
 def failure_status(error: HardwareError) -> EvidenceStatus:
     if error.category in {
         HardwareErrorCategory.MISSING_UTILITY,
+        HardwareErrorCategory.UNTRUSTED_EXECUTABLE,
         HardwareErrorCategory.PERMISSION_DENIED,
         HardwareErrorCategory.EXECUTION_TIMEOUT,
+        HardwareErrorCategory.EXECUTION_FAILED,
         HardwareErrorCategory.NON_ZERO_EXIT,
+        HardwareErrorCategory.MISSING_APPROVED_FILE,
+        HardwareErrorCategory.UNTRUSTED_FILE_SOURCE,
         HardwareErrorCategory.UNAVAILABLE_HARDWARE_INFORMATION,
     }:
         return EvidenceStatus.UNAVAILABLE
-    if error.category == HardwareErrorCategory.UNSUPPORTED_OPERATING_SYSTEM:
+    if error.category in {
+        HardwareErrorCategory.UNSUPPORTED_OPERATING_SYSTEM,
+        HardwareErrorCategory.UNSUPPORTED_RUNTIME,
+    }:
         return EvidenceStatus.UNSUPPORTED
     return EvidenceStatus.MALFORMED
 

@@ -120,11 +120,23 @@ def parse_free_bytes(
     values: dict[str, int | None] = {}
     warnings: list[str] = []
     row_names = {"mem": "memory", "swap": "swap"}
+    seen_resources: set[str] = set()
     for row in lines[header_index + 1 :]:
+        if not row:
+            continue
         label = row[0].rstrip(":").casefold()
         if label not in row_names:
             continue
         resource = row_names[label]
+        if resource in seen_resources:
+            return _failure(
+                source_id,
+                HardwareError(
+                    category=HardwareErrorCategory.MALFORMED_OUTPUT,
+                    message="The supplied free output contains duplicate memory rows.",
+                ),
+            )
+        seen_resources.add(resource)
         columns = row[1:]
         expected = 3 if resource == "swap" else len(header)
         if len(columns) != expected:
@@ -172,7 +184,7 @@ def parse_free_bytes(
                 if column in field_map:
                     values[field_map[column]] = parsed
 
-    if not any(key.startswith("total_bytes") for key in values) and not values:
+    if not values:
         return _failure(
             source_id,
             HardwareError(
